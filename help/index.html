@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Help for Spark Live Schedules: schedules of the objects in a Navisworks model.">
+<title>Help - Spark Live Schedules</title>
+<link rel="icon" href="../assets/icon-120.png" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Live Schedules</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../#support">Support</a></nav></div></header>
+<main class="page">
+<h1>Spark Live Schedules</h1>
+<p class="muted">Help for Navisworks Manage 2022 to 2027 &middot; version 1.0.0 &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="third-party-notices.html">Third-party notices</a></p>
+<p>Schedules of the objects in your Navisworks model: choose the properties, filter, sort, group and total them, calculate new values, and export the result to Excel. A schedule is stored in the NWF or NWD file and follows the model.</p>
+<p><a href="#start">Quick start</a> &middot; <a href="#scope">Scope</a> &middot; <a href="#fields">Fields</a> &middot; <a href="#calculated">Calculated values</a> &middot; <a href="#filter">Filter</a> &middot; <a href="#sorting">Sorting and totals</a> &middot; <a href="#formatting">Formatting and units</a> &middot; <a href="#grid">The schedule</a> &middot; <a href="#edit">Edit values</a> &middot; <a href="#write">Write to the model</a> &middot; <a href="#export">Export and import</a> &middot; <a href="#list">The list</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#storage">Where it is stored</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
+
+<h2 id="start">Quick start</h2>
+<ol>
+<li>Open a model in Navisworks Manage.</li>
+<li>On the ribbon tab <b>Spark Schedules</b>, click <b>Schedules</b>. The panel <b>Spark Live Schedules</b> opens. You can dock it like the other panels of Navisworks.</li>
+<li>Click <b>New</b> (the plus). On the tab <b>Scope</b> tick the object types to list, for example <i>Walls</i>.</li>
+<li>On the tab <b>Fields</b> add the properties you want as columns, then click <b>OK</b>.</li>
+<li>Click a row: its objects are selected in the model. Click <b>Export</b> to write an Excel file.</li>
+<li>Save the NWF or NWD file: the schedule is stored in it.</li>
+</ol>
+<p><kbd>F1</kbd> in the panel or a window of the app, <kbd>F1</kbd> with the pointer on its ribbon buttons, or the ribbon button <b>Help</b> opens this help in your browser. Without a network the copy installed with the app opens. The question marks beside the settings explain each of them.</p>
+<p class="note">Your source files are never changed. The app changes the open NWF or NWD only when you store a schedule, type a value into a property, or use <b>Write values to the model</b>. You keep these changes by saving the file.</p>
+
+<h2 id="scope">Scope: what is listed</h2>
+<p><b>One row for</b> says what a row stands for. Navisworks keeps a model as a tree.</p>
+<div class="scroll"><table>
+<tr><th>Choice</th><th>One row for</th></tr>
+<tr><td>Each object</td><td>The first object below the layer or level: a wall, a door with its frame, a block. The usual choice.</td></tr>
+<tr><td>Each part of nested objects</td><td>The last object above the geometry: the parts of nested objects one by one</td></tr>
+<tr><td>Each piece of geometry</td><td>Every solid, line or mesh</td></tr>
+<tr><td>Each layer or level</td><td>Layers and levels</td></tr>
+<tr><td>Each file</td><td>The files the model is put together from</td></tr>
+</table></div>
+<p><b>Objects</b>: <b>All</b> of the model, only those of the ticked <b>Files</b>, or <b>Chosen objects</b>. For the last one select objects in Navisworks and add them; they are stored with the schedule.</p>
+<p><b>Object types</b> are the categories of building elements where the source file has them (<i>Walls, Doors, Pipes</i>), otherwise the type Navisworks shows. A schedule needs at least one ticked type; the other tabs open then.</p>
+
+<h2 id="fields">Fields: the columns</h2>
+<p>The list on the left has every property of the ticked types, grouped by the tabs of the <b>Properties</b> window of Navisworks. Double-click one to add it. <b>Common properties only</b> hides those that some types do not have.</p>
+<p>The app adds two groups that no tab of Navisworks has:</p>
+<ul>
+<li><b>Model</b>: object type, object name, source file, layer, parent and path in the selection tree.</li>
+<li><b>Bounding box</b>: size, lowest, highest and centre coordinates in X, Y and Z, in the units of the model.</li>
+</ul>
+<p>The buttons on the right move, change and remove fields, and add these:</p>
+<ul>
+<li><b>Calculated value</b>: a formula or a percentage, see below.</li>
+<li><b>Combined field</b>: several properties in one text, with prefix, suffix and separator.</li>
+<li><b>Manual column</b>: values you type, for example a status or a note. They are stored with the schedule and belong to the objects, not to the rows.</li>
+<li><b>Count</b>: the number of objects.</li>
+</ul>
+<p>A lock marks what cannot be changed in Navisworks.</p>
+
+<h2 id="calculated">Calculated values</h2>
+<p>Write the names of fields in square brackets: <code>[Length] * [Width]</code>. Double-click a field or a function in the lists to insert it. The line below the formula says at once whether it is valid.</p>
+<div class="scroll"><table>
+<tr><th>Kind</th><th>What you can use</th></tr>
+<tr><td>Calculate</td><td><code>+ - * / ^</code>, <code>round</code>, <code>roundup</code>, <code>rounddown</code>, <code>abs</code>, <code>sqrt</code>, <code>min</code>, <code>max</code>, <code>mod</code>, <code>pi()</code>, trigonometric functions</td></tr>
+<tr><td>Decide</td><td><code>if(condition, a, b)</code>, <code>and</code>, <code>or</code>, <code>not</code>, <code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code></td></tr>
+<tr><td>Text</td><td><code>concat</code>, <code>left</code>, <code>right</code>, <code>mid</code>, <code>len</code>, <code>upper</code>, <code>lower</code>, <code>contains</code>, <code>text</code>, <code>number</code></td></tr>
+</table></div>
+<p>Example: <code>if([Volume] &gt; 2, "large", "small")</code>, with the type <b>Text</b>. A <b>percentage</b> shows the share of a value in the grand total or in the total of a group.</p>
+
+<h2 id="filter">Filter</h2>
+<p>Each rule compares a field with a value. Rules are in sets: <b>AND</b> needs all of them, <b>OR</b> one of them. A set can hold other sets. The list of a value offers those the objects have. Texts ignore upper and lower case. To filter by something you do not want to see, add its field and hide it on the tab <b>Formatting</b>.</p>
+
+<h2 id="sorting">Sorting, grouping and totals</h2>
+<ul>
+<li>Add as many levels as you like. Each can have a header, a footer with number and totals, and a blank line.</li>
+<li><b>Itemize every instance</b> off: objects with the same values share one row. A <b>Count</b> field shows how many they are; different values show as <i>*VARIES*</i>.</li>
+<li>Totals are shown for the fields set to <b>Calculate totals</b>, minimum or maximum on the tab <b>Formatting</b>.</li>
+<li><b>Grand totals</b> adds the last row.</li>
+</ul>
+
+<h2 id="formatting">Formatting and units</h2>
+<ul>
+<li>For each field: heading, alignment, width, decimals, rounding, prefix and suffix, hidden or not.</li>
+<li><b>Conditional formats</b> colour cells or whole rows by a rule. Excel gets the colours too.</li>
+<li><b>Units</b>: lengths, areas, volumes and angles that Navisworks marks as such are converted, for example from feet to metres. Many files carry quantities as plain numbers. Choose the <b>Dimension</b> of such a field yourself; the app then takes its numbers to be in the units of the model.</li>
+<li>The tab <b>Units</b> sets the units of the whole schedule, the tab <b>Formatting</b> those of one field.</li>
+</ul>
+
+<h2 id="grid">The schedule</h2>
+<ul>
+<li>Click a row to select its objects in the model; <kbd>Ctrl</kbd> and <kbd>Shift</kbd> take several rows. Double-click zooms to them.</li>
+<li>Right-click a row or a heading for <b>Select in the model</b>, <b>Zoom to</b>, sorting, <b>Edit</b>, <b>Hide column</b>, <b>Remove column</b>, <b>Renumber</b> and <b>Write values to the model</b>.</li>
+<li>Drag a heading to move a column and its border to change the width. Double-click a heading to rename it.</li>
+<li><b>Search rows</b> shows only rows with every word you type. The schedule itself is not changed; <kbd>Esc</kbd> shows all rows again.</li>
+<li><kbd>Ctrl</kbd>+<kbd>C</kbd> copies the selected rows, for example for Excel.</li>
+<li>When files are added, updated or removed, the schedule follows. <b>Refresh</b> reads the values again at any time, for example after another tool changed properties.</li>
+</ul>
+
+<h2 id="edit">Edit values</h2>
+<div class="scroll"><table>
+<tr><th>Column</th><th>What happens to a value you type</th></tr>
+<tr><td>Property of a user-defined tab</td><td>It is written to the objects in Navisworks</td></tr>
+<tr><td>Manual column (tinted, with a pen)</td><td>It is kept with the schedule</td></tr>
+<tr><td>With a lock</td><td>Cannot be changed: it comes from the source file or is calculated</td></tr>
+</table></div>
+<p>Click a cell or press <kbd>F2</kbd>, type, and press <kbd>Enter</kbd>. With several rows selected the value goes to all of them. An empty text takes the value off.</p>
+<p><b>Renumber</b> writes numbers with prefix, start, step and suffix, in the order of the rows.</p>
+
+<h2 id="write">Write values to the model</h2>
+<p>Any column can become a property of the objects: right-click it and choose <b>Write values to the model...</b>. Type a tab and a property name; the tab is made if it does not exist. Afterwards the values are in the Properties window, and searches, sets and other tools of Navisworks can use them.</p>
+<p class="note">Navisworks has no undo for this. Save the file before you write to many objects.</p>
+
+<h2 id="export">Export and import</h2>
+<ul>
+<li><b>Formats</b>: Excel (.xlsx and .xls), CSV and tab separated text. Excel need not be installed. Export one schedule, the selected ones or all of them; an Excel file gets one sheet for each.</li>
+<li><b>Edit in Excel and bring it back</b>: tick <b>I will edit this file and import the changes back</b>, edit the file and save it. Then choose the tab <b>Import</b> in the same window. You see every changed value before anything is written. Values that also changed in the model are marked.</li>
+<li><b>Schedule settings (template)</b>: a file with the set-up of schedules, for other models. Values you typed and chosen objects stay out of it.</li>
+</ul>
+
+<h2 id="list">The list of schedules</h2>
+<p>New, duplicate, rename, delete, star and sort with the buttons above the list. Right-click for folders; drag schedules into them. <kbd>Ctrl</kbd>+<kbd>F</kbd> searches.</p>
+
+<h2 id="settings">Settings</h2>
+<p>Text sizes, whether a clicked row selects its objects and zooms to them, and whether the schedule follows the model. The settings can be exported and imported. The sun or moon switches between the light and the dark look.</p>
+
+<h2 id="storage">Where it is stored</h2>
+<ul>
+<li>Schedules, folders and manual values are in the database that each NWF and NWD file has for apps. Whoever opens the file with this app has them. <b>They are kept only when you save the file.</b></li>
+<li>An object is found again by the GUID, element ID or handle of its source file, so manual values survive an update of the model. Objects without one are found by their place in the selection tree; if that changes, their manual values are lost.</li>
+<li>Your settings are in <code>%LocalAppData%\Spark\NavisworksSchedules</code>.</li>
+</ul>
+
+<h2 id="trouble">Troubleshooting</h2>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>The tab Spark Schedules is missing</td><td>Close Navisworks and start it again. Check that you use Navisworks Manage 2022 to 2027.</td></tr>
+<tr><td>The buttons in the panel are grey</td><td>Open or append a model.</td></tr>
+<tr><td>A schedule is gone after opening the file again</td><td>The file was not saved after the schedule was made. An NWC file cannot hold schedules: save as NWF or NWD.</td></tr>
+<tr><td>A property is not offered</td><td>Tick the object type that has it, or choose another <b>One row for</b>: some files keep properties on the parts. Untick <b>Common properties only</b>.</td></tr>
+<tr><td>A quantity is not converted</td><td>The file has it as a plain number. Set <b>Dimension</b> on the tab Formatting.</td></tr>
+<tr><td>The schedule shows old values</td><td>Click <b>Refresh</b>.</td></tr>
+<tr><td>Import finds nothing</td><td>The file must have been exported from this model with the option to import changes back. Do not delete its hidden column.</td></tr>
+<tr><td>The schedules stored in the file could not be read</td><td>They may be from a newer version of the app. Nothing is overwritten without asking.</td></tr>
+</table></div>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Values from source files are read-only. Navisworks can only change properties of user-defined tabs.</li>
+<li>Whole numbers in properties are limited to 32 bits.</li>
+<li>Reading takes time in large models: the first schedule of a model with hundreds of thousands of objects can take a minute or more.</li>
+<li>A click selects at most 20,000 objects; <b>Select in the model</b> takes all.</li>
+<li>Navisworks Freedom is not supported; Navisworks Simulate is not tested.</li>
+<li>English only.</li>
+</ul>
+
+<h2 id="install">Install and uninstall</h2>
+<p><b>Install</b>: close Navisworks and run the installer from the Autodesk store. Windows may ask for administrator rights. Start Navisworks Manage: the tab <b>Spark Schedules</b> is there. Nothing else is needed.</p>
+<p>Requirements: Navisworks Manage 2022 to 2027, 64-bit Windows 10 or 11, .NET Framework 4.8 (part of Windows 11 and of Windows 10 since version 1903).</p>
+<p><b>Uninstall</b>: close Navisworks and remove <b>Spark Live Schedules</b> in Windows Settings &gt; Apps &gt; Installed apps. Schedules in your NWF and NWD files stay there and do no harm. The folder with your settings (see above) also stays; you can delete it.</p>
+
+<h2 id="support">Support</h2>
+<p>Stanislau Paulavitski, <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a>, <a href="https://sparkbim.pages.dev">sparkbim.pages.dev</a>. Please write the version of the app (at the bottom of the panel), your Navisworks year and what you did.</p>
+<p class="muted">An independent product. Autodesk and Navisworks are registered trademarks of Autodesk, Inc.; Excel is a trademark of Microsoft.</p>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Spark Live Schedules 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="../">Home</a> &middot; <a href="../help/">Help</a> &middot; <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../#support">Support</a></p></div></footer>
+</body>
+</html>
