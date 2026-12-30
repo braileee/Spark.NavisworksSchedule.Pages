@@ -83,7 +83,7 @@
 <ul>
 <li>For each field: heading, alignment, width, decimals, rounding, prefix and suffix, hidden or not.</li>
 <li><b>Conditional formats</b> colour cells or whole rows by a rule. Excel gets the colours too.</li>
-<li><b>Units</b>: lengths, areas, volumes and angles that Navisworks marks as such are converted, for example from feet to metres. Many files carry quantities as plain numbers. Choose the <b>Dimension</b> of such a field yourself; the app then takes its numbers to be in the units of the model.</li>
+<li><b>Units</b>: lengths, areas, volumes and angles that Navisworks marks as such are converted, for example from feet to metres. So are those written as text with their unit, as Civil 3D objects have them (<i>13484.48sq.m</i>, <i>225.000mm</i>), if every value of the property is one. Other text has no unit; percentages, stations and feet with inches stay text. Many files carry quantities as plain numbers. Choose the <b>Dimension</b> of such a field yourself; the app then takes its numbers to be in the units of the model.</li>
 <li>The tab <b>Units</b> sets the units of the whole schedule, the tab <b>Formatting</b> those of one field.</li>
 </ul>
 
@@ -140,7 +140,7 @@
 <tr><td>The buttons in the panel are grey</td><td>Open or append a model.</td></tr>
 <tr><td>A schedule is gone after opening the file again</td><td>The file was not saved after the schedule was made. For an NWC: it was moved or renamed, was opened on another computer, or keeping is switched off in the settings. Save as NWF or NWD.</td></tr>
 <tr><td>A property is not offered</td><td>Tick the object type that has it, or choose another <b>One row for</b>: some files keep properties on the parts. Untick <b>Common properties only</b>.</td></tr>
-<tr><td>A quantity is not converted</td><td>The file has it as a plain number. Set <b>Dimension</b> on the tab Formatting.</td></tr>
+<tr><td>A quantity is not converted</td><td>The file has it as a plain number. Set <b>Dimension</b> on the tab Formatting. If that says <i>text</i>, some values are no number with a unit.</td></tr>
 <tr><td>The schedule shows old values</td><td>Click <b>Refresh</b>. Navisworks does not tell apps when you change values in its Properties window.</td></tr>
 <tr><td>Import finds nothing</td><td>The file must have been exported from this model with the option to import changes back. Do not delete its hidden column.</td></tr>
 <tr><td>The schedules stored in the file could not be read</td><td>They may be from a newer version of the app. Nothing is overwritten without asking.</td></tr>
