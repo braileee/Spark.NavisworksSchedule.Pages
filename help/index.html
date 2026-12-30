@@ -24,7 +24,7 @@
 <li>Click <b>New</b> (the plus). On the tab <b>Scope</b> tick the object types to list, for example <i>Walls</i>.</li>
 <li>On the tab <b>Fields</b> add the properties you want as columns, then click <b>OK</b>.</li>
 <li>Click a row: its objects are selected in the model. Click <b>Export</b> to write an Excel file.</li>
-<li>Save the NWF or NWD file: the schedule is stored in it.</li>
+<li>Save the NWF or NWD file: the schedule is stored in it. If you opened an NWC, click <b>Save as NWF...</b> in the panel (see <a href="#storage">Where it is stored</a>).</li>
 </ol>
 <p><kbd>F1</kbd> in the panel or a window of the app, <kbd>F1</kbd> with the pointer on its ribbon buttons, or the ribbon button <b>Help</b> opens this help in your browser. Without a network the copy installed with the app opens. The question marks beside the settings explain each of them.</p>
 <p class="note">Your source files are never changed. The app changes the open NWF or NWD only when you store a schedule, type a value into a property, or use <b>Write values to the model</b>. You keep these changes by saving the file.</p>
@@ -122,11 +122,13 @@
 <p>New, duplicate, rename, delete, star and sort with the buttons above the list. Right-click for folders; drag schedules into them. <kbd>Ctrl</kbd>+<kbd>F</kbd> searches.</p>
 
 <h2 id="settings">Settings</h2>
-<p>Text sizes, whether a clicked row selects its objects and zooms to them, and whether the schedule follows the model. <b>Dock the panel in the window of Navisworks</b>: switched off, the schedules are a window of their own that you can move to another screen. The settings can be exported and imported. The sun or moon switches between the light and the dark look.</p>
+<p>Text sizes, whether a clicked row selects its objects and zooms to them, and whether the schedule follows the model. <b>Dock the panel in the window of Navisworks</b>: switched off, the schedules are a window of their own that you can move to another screen. <b>Keep the schedules of NWC files on this computer</b>: see <a href="#storage">Where it is stored</a>. The settings can be exported and imported. The sun or moon switches between the light and the dark look.</p>
 
 <h2 id="storage">Where it is stored</h2>
 <ul>
 <li>Schedules, folders and manual values are in the database that each NWF and NWD file has for apps. Whoever opens the file with this app has them. <b>They are kept only when you save the file.</b></li>
+<li><b>An NWC file cannot hold schedules.</b> They are kept on your computer instead, in the folder <code>%LocalAppData%\Spark\NavisworksSchedules\NWC schedules</code>, one file for each NWC, and are there when you open the same NWC again. This also goes for other source files you open directly. Others do not see them, and an NWC that was moved or renamed starts without them. Values written to properties are not kept this way.</li>
+<li><b>Save as NWF...</b> in the panel, or <b>Save As</b> in Navisworks while the panel has been open, puts the schedules into the NWF or NWD. The copy for the NWC stays. In the settings you can switch keeping off and open the folder.</li>
 <li>An object is found again by the GUID, element ID or handle of its source file, so manual values survive an update of the model. Objects without one are found by their place in the selection tree; if that changes, their manual values are lost.</li>
 <li>Your settings are in <code>%LocalAppData%\Spark\NavisworksSchedules</code>.</li>
 </ul>
@@ -136,7 +138,7 @@
 <tr><th>What you see</th><th>What to do</th></tr>
 <tr><td>The tab Spark Schedules is missing</td><td>Close Navisworks and start it again. Check that you use Navisworks Manage 2022 to 2027.</td></tr>
 <tr><td>The buttons in the panel are grey</td><td>Open or append a model.</td></tr>
-<tr><td>A schedule is gone after opening the file again</td><td>The file was not saved after the schedule was made. An NWC file cannot hold schedules: save as NWF or NWD.</td></tr>
+<tr><td>A schedule is gone after opening the file again</td><td>The file was not saved after the schedule was made. For an NWC: it was moved or renamed, was opened on another computer, or keeping is switched off in the settings. Save as NWF or NWD.</td></tr>
 <tr><td>A property is not offered</td><td>Tick the object type that has it, or choose another <b>One row for</b>: some files keep properties on the parts. Untick <b>Common properties only</b>.</td></tr>
 <tr><td>A quantity is not converted</td><td>The file has it as a plain number. Set <b>Dimension</b> on the tab Formatting.</td></tr>
 <tr><td>The schedule shows old values</td><td>Click <b>Refresh</b>. Navisworks does not tell apps when you change values in its Properties window.</td></tr>
