@@ -15,12 +15,12 @@
 <h1>Spark Live Schedules</h1>
 <p class="muted">Help for Navisworks Manage 2022 to 2027 &middot; version 1.0.0 &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="third-party-notices.html">Third-party notices</a></p>
 <p>Schedules of the objects in your Navisworks model: choose the properties, filter, sort, group and total them, calculate new values, and export the result to Excel. A schedule is stored in the NWF or NWD file and follows the model.</p>
-<p><a href="#start">Quick start</a> &middot; <a href="#scope">Scope</a> &middot; <a href="#fields">Fields</a> &middot; <a href="#calculated">Calculated values</a> &middot; <a href="#filter">Filter</a> &middot; <a href="#sorting">Sorting and totals</a> &middot; <a href="#formatting">Formatting and units</a> &middot; <a href="#grid">The schedule</a> &middot; <a href="#edit">Edit values</a> &middot; <a href="#write">Write to the model</a> &middot; <a href="#export">Export and import</a> &middot; <a href="#list">The list</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#storage">Where it is stored</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
+<p><a href="#start">Quick start</a> &middot; <a href="#scope">Scope</a> &middot; <a href="#fields">Fields</a> &middot; <a href="#calculated">Calculated values</a> &middot; <a href="#filter">Filter</a> &middot; <a href="#sorting">Sorting and totals</a> &middot; <a href="#formatting">Formatting and units</a> &middot; <a href="#grid">The schedule</a> &middot; <a href="#edit">Edit values</a> &middot; <a href="#write">Write to the model</a> &middot; <a href="#export">Export and import</a> &middot; <a href="#list">The list</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#storage">Where it is stored</a> &middot; <a href="#trouble">Troubleshooting</a> &middot; <a href="#limits">Limits</a> &middot; <a href="#subscription">Free trial and subscription</a> &middot; <a href="#install">Install and uninstall</a> &middot; <a href="#support">Support</a></p>
 
 <h2 id="start">Quick start</h2>
 <ol>
 <li>Open a model in Navisworks Manage.</li>
-<li>On the ribbon tab <b>Spark Schedules</b>, click <b>Schedules</b>. The panel <b>Spark Live Schedules</b> opens. You can dock it like the other panels of Navisworks.</li>
+<li>On the ribbon tab <b>Spark Schedules</b>, click <b>Schedules</b>. The panel <b>Spark Live Schedules</b> opens at the left side. Drag it by its title to another place, or let it float as a window (see <a href="#settings">Settings</a>).</li>
 <li>Click <b>New</b> (the plus). On the tab <b>Scope</b> tick the object types to list, for example <i>Walls</i>.</li>
 <li>On the tab <b>Fields</b> add the properties you want as columns, then click <b>OK</b>.</li>
 <li>Click a row: its objects are selected in the model. Click <b>Export</b> to write an Excel file.</li>
@@ -100,7 +100,7 @@
 <h2 id="edit">Edit values</h2>
 <div class="scroll"><table>
 <tr><th>Column</th><th>What happens to a value you type</th></tr>
-<tr><td>Property of a user-defined tab</td><td>It is written to the objects in Navisworks</td></tr>
+<tr><td>Property of a user-defined tab</td><td>It is written to the objects in Navisworks. This includes the tabs you add in the Properties window, such as <i>User Data</i>; objects that do not have the property yet get it</td></tr>
 <tr><td>Manual column (tinted, with a pen)</td><td>It is kept with the schedule</td></tr>
 <tr><td>With a lock</td><td>Cannot be changed: it comes from the source file or is calculated</td></tr>
 </table></div>
@@ -122,7 +122,7 @@
 <p>New, duplicate, rename, delete, star and sort with the buttons above the list. Right-click for folders; drag schedules into them. <kbd>Ctrl</kbd>+<kbd>F</kbd> searches.</p>
 
 <h2 id="settings">Settings</h2>
-<p>Text sizes, whether a clicked row selects its objects and zooms to them, and whether the schedule follows the model. The settings can be exported and imported. The sun or moon switches between the light and the dark look.</p>
+<p>Text sizes, whether a clicked row selects its objects and zooms to them, and whether the schedule follows the model. <b>Dock the panel in the window of Navisworks</b>: switched off, the schedules are a window of their own that you can move to another screen. The settings can be exported and imported. The sun or moon switches between the light and the dark look.</p>
 
 <h2 id="storage">Where it is stored</h2>
 <ul>
@@ -139,7 +139,7 @@
 <tr><td>A schedule is gone after opening the file again</td><td>The file was not saved after the schedule was made. An NWC file cannot hold schedules: save as NWF or NWD.</td></tr>
 <tr><td>A property is not offered</td><td>Tick the object type that has it, or choose another <b>One row for</b>: some files keep properties on the parts. Untick <b>Common properties only</b>.</td></tr>
 <tr><td>A quantity is not converted</td><td>The file has it as a plain number. Set <b>Dimension</b> on the tab Formatting.</td></tr>
-<tr><td>The schedule shows old values</td><td>Click <b>Refresh</b>.</td></tr>
+<tr><td>The schedule shows old values</td><td>Click <b>Refresh</b>. Navisworks does not tell apps when you change values in its Properties window.</td></tr>
 <tr><td>Import finds nothing</td><td>The file must have been exported from this model with the option to import changes back. Do not delete its hidden column.</td></tr>
 <tr><td>The schedules stored in the file could not be read</td><td>They may be from a newer version of the app. Nothing is overwritten without asking.</td></tr>
 </table></div>
@@ -154,10 +154,28 @@
 <li>English only.</li>
 </ul>
 
+<h2 id="subscription">Free trial and subscription</h2>
+<p><b>Free trial.</b> Everything works for 30 days after you first open the panel. You need no account and nothing to buy. The bar at the top of the panel shows the last day.</p>
+<p><b>Subscription.</b> To go on after that, subscribe in the Autodesk store, monthly or yearly. Both have the same functions. One subscription is for one user; whoever buys several assigns each of them by e-mail in the store.</p>
+<ol>
+<li>Click <b>Subscribe</b> in the bar at the top of the panel and buy the subscription in the store.</li>
+<li>Sign in to Navisworks (top right) with the Autodesk account that has the subscription.</li>
+<li>Click <b>Check again</b>. The bar disappears. There is no key to type, and Navisworks need not be started again.</li>
+</ol>
+<p><b>Without a network</b> the app works for 14 days after the last successful check.</p>
+<p><b>When the trial or the subscription has ended</b> the app is <b>view only</b>: you can open schedules, refresh, search and copy them, select objects and zoom to them. You cannot create or change schedules, write values, export or import. Your schedules, written properties and exported files stay as they are, and everything works again as soon as there is a subscription.</p>
+<div class="scroll"><table>
+<tr><th>The bar says</th><th>What to do</th></tr>
+<tr><td>Sign in to Navisworks</td><td>Sign in with the account that has the subscription, then click <b>Check again</b></td></tr>
+<tr><td>There is no active subscription</td><td>Look which account is signed in; in the store, look whether the subscription is active and assigned to this account</td></tr>
+<tr><td>The subscription could not be verified</td><td>Connect to the internet, allow <code>apps.autodesk.com</code> in the firewall, check date and time of the computer, then click <b>Check again</b></td></tr>
+</table></div>
+<p>Uninstalling the app does not cancel a subscription: cancel it where you bought it. What the check sends is in the <a href="privacy-policy.html">privacy policy</a>.</p>
+
 <h2 id="install">Install and uninstall</h2>
-<p><b>Install</b>: close Navisworks and run the installer from the Autodesk store. Windows may ask for administrator rights. Start Navisworks Manage: the tab <b>Spark Schedules</b> is there. Nothing else is needed.</p>
+<p><b>Install</b>: close Navisworks and run the installer from the Autodesk store. Windows may ask for administrator rights. Start Navisworks Manage: the tab <b>Spark Schedules</b> is there. Nothing else is needed; the free trial starts when you open the panel.</p>
 <p>Requirements: Navisworks Manage 2022 to 2027, 64-bit Windows 10 or 11, .NET Framework 4.8 (part of Windows 11 and of Windows 10 since version 1903).</p>
-<p><b>Uninstall</b>: close Navisworks and remove <b>Spark Live Schedules</b> in Windows Settings &gt; Apps &gt; Installed apps. Schedules in your NWF and NWD files stay there and do no harm. The folder with your settings (see above) also stays; you can delete it.</p>
+<p><b>Uninstall</b>: close Navisworks and remove <b>Spark Live Schedules</b> in Windows Settings &gt; Apps &gt; Installed apps. Schedules in your NWF and NWD files stay there and do no harm. The folder with your settings (see above) and the registry key <code>HKEY_CURRENT_USER\Software\Spark\NavisworksSchedules</code> also stay; you can delete them. A subscription goes on until you cancel it in the store.</p>
 
 <h2 id="support">Support</h2>
 <p>Stanislau Paulavitski, <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a>, <a href="https://sparkbim.pages.dev">sparkbim.pages.dev</a>. Please write the version of the app (at the bottom of the panel), your Navisworks year and what you did.</p>
